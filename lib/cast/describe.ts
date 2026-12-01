@@ -133,11 +133,12 @@ function gainedFact(update: LiveUpdate, state: LiveState) {
   const dB = delta(state.blue, update.gained.blue);
   const then = gapText(update.gapThen, state);
   const now = gapText(state.score.red - state.score.blue, state);
+  const same = update.gapThen === state.score.red - state.score.blue;
   return rotate(
     [
-      `${dR}, and ${dB}. The gap was ${then}, now ${now}.`,
-      `Quick paint count: ${dR}, ${dB}. The gap went from ${then} to ${now}.`,
-      `Look at the paint: ${dB}, ${dR}. The gap is now ${now}, it was ${then}.`,
+      `${dR}, and ${dB}. ${same ? `The gap holds at ${now}.` : `The gap was ${then}, now ${now}.`}`,
+      `Quick paint count: ${dR}, ${dB}. ${same ? `Still ${now}.` : `The gap went from ${then} to ${now}.`}`,
+      `Look at the paint: ${dB}, ${dR}. ${same ? `The gap stays ${now}.` : `The gap is now ${now}, it was ${then}.`}`,
     ],
     Math.floor(update.line / 2),
   );
@@ -158,10 +159,12 @@ function storyFact(update: LiveUpdate, state: LiveState) {
       `No new squares for ${S} in ${n}, and ${O} is still on the move.`,
     ]);
   }
-  pick([
-    `Over the last ${TREND_TURNS} turns: ${delta(R, state.momentum.red)}, ${delta(B, state.momentum.blue)}.`,
-    `Lately, ${delta(R, state.momentum.red)}, and ${delta(B, state.momentum.blue)}.`,
-  ]);
+  // "Nobody added anything" is not a story, so it is left out.
+  if (state.momentum.red !== 0 || state.momentum.blue !== 0)
+    pick([
+      `Over the last ${TREND_TURNS} turns: ${delta(R, state.momentum.red)}, ${delta(B, state.momentum.blue)}.`,
+      `Lately, ${delta(R, state.momentum.red)}, and ${delta(B, state.momentum.blue)}.`,
+    ]);
   if (state.longestLead) {
     const S = nameOf(state, state.longestLead.side);
     const O = otherOf(state, state.longestLead.side);
@@ -191,8 +194,10 @@ function storyFact(update: LiveUpdate, state: LiveState) {
     `Painted so far: ${state.painted}% of the board, with ${R} and ${B} racing for the gaps.`,
   ]);
 
+  // The story changes every two lines, the wording on every line: so two
+  // story lines in a row open differently even about the same fact.
   const chosen = rotate(stories, Math.floor(update.line / 2));
-  return rotate(chosen, Math.floor(update.line / 2));
+  return rotate(chosen, update.line);
 }
 
 // ---------------------------------------------------------------------------
@@ -379,8 +384,13 @@ export function describeUpdate(update: LiveUpdate, state: LiveState): string {
       required.push(
         `The game is on! ${state.red} is red, ${state.blue} is blue, and the whole board is open.`,
       );
-    // Nothing new: the paint count on even lines, a story on odd lines.
-    else if (update.line % 2 === 0) required.push(gainedFact(update, state));
+    // Nothing new: the paint count on even lines (if anyone painted), a
+    // story from the running stats on the others.
+    else if (
+      update.line % 2 === 0 &&
+      (update.gained.red !== 0 || update.gained.blue !== 0)
+    )
+      required.push(gainedFact(update, state));
     else required.push(storyFact(update, state));
   } else {
     if (leadChange && !comeback) optional.push(leadChange);

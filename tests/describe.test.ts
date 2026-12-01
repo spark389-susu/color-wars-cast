@@ -151,6 +151,24 @@ describe("describeUpdate", () => {
     }
   });
 
+  it("finds a story, not 'added nothing', when nobody painted anything", () => {
+    // Both sides stop at turn 60: a quiet game.
+    const scores: [number, number][] = Array.from({ length: 300 }, (_, i) => [
+      40 + Math.min(i, 60),
+      20 + Math.min(i, 60),
+    ]);
+    const game = fakeGame(scores);
+    const texts: string[] = [];
+    for (let line = 4; line < 14; line++) {
+      const update = summarizeSince(game, 150, 200, line);
+      const text = expectGoodUpdate(update, stateAt(game, 200), `line ${line}`);
+      expect(text, `line ${line}`).not.toMatch(/added nothing/);
+      texts.push(text);
+    }
+    for (let i = 1; i < texts.length; i++)
+      expect(opening(texts[i])).not.toBe(opening(texts[i - 1]));
+  });
+
   it("gets more urgent as the game runs out of turns", () => {
     // Red leads by a few squares the whole way, so nothing else changes.
     const scores: [number, number][] = Array.from({ length: 400 }, (_, i) => [
