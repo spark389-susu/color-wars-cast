@@ -119,3 +119,33 @@
     animation-name: emoji-fade !important;
   }
 }
+
+/*
+ * The finale (components/emoji-reactions.tsx): when the game ends, emojis pop
+ * over the board. Each one grows fast, holds, then fades. The tilt comes from
+ * --rot. With reduced motion it is only a fade.
+ */
+@keyframes emoji-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.7) rotate(var(--rot));
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.1) rotate(var(--rot));
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6) rotate(var(--rot));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pop] {
+    animation-name: emoji-fade !important;
+  }
+}

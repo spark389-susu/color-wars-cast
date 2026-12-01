@@ -41,15 +41,16 @@ export function Watch({ game, aiConfigured }: Props) {
           moments={moments}
           ready={ready}
         />
+        <BackgroundMusic playing={state.playing} />
+      </div>
+      <div className="flex flex-col gap-3">
         <EmojiReactions
           gameId={game.id}
           turn={state.turn}
           lastTurn={game.turns.length - 1}
           playing={state.playing}
+          ended={state.ended}
         />
-        <BackgroundMusic playing={state.playing} />
-      </div>
-      <div className="flex flex-col gap-3">
         {aiConfigured ? (
           <LiveCommentator
             game={game}
