@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
+import { BackgroundMusic } from "@/components/background-music";
 import { EmojiReactions } from "@/components/emoji-reactions";
 import { LiveCommentator } from "@/components/live-commentator";
 import { Player, type PlayerState } from "@/components/player";
@@ -46,6 +47,7 @@ export function Watch({ game, aiConfigured }: Props) {
           lastTurn={game.turns.length - 1}
           playing={state.playing}
         />
+        <BackgroundMusic playing={state.playing} />
       </div>
       <div className="flex flex-col gap-3">
         {aiConfigured ? (

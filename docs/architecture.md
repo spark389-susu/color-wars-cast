@@ -82,6 +82,7 @@ flowchart LR
 | Emoji relay | Server | `lib/cast/emoji-relay.ts` | Who is watching which game, kept in the server's memory. `sendEmoji()` checks the emoji and the caps, then passes it to everyone watching the same game. No database, no history, no names |
 | Emoji doors | Server | `app/api/emoji/[id]/route.ts` | `GET` opens a live stream (Server-Sent Events) for one game. `POST` sends one emoji into it. The stream closes after 270 seconds and the browser reconnects by itself |
 | Emoji reactions | Browser | `components/emoji-reactions.tsx` | Four buttons under the player, and a lane above them where emojis float up and fade out. Your own shows at once; others arrive over the stream. Near the end of your own playback, a burst comes out on its own (only on your screen). The lane takes no clicks and never covers the board. Not related to the AI: it costs nothing |
+| Background music | Browser | `components/background-music.tsx`, `public/music/intense-paulyudin.mp3` | A looping track at 15% volume. It starts when the game plays and stops when it pauses or ends, and has its own "Music on/off" button, apart from the commentator's Mute. Nothing is downloaded until it is needed (`preload="none"`). "Intense" by PaulYudin, from Pixabay, under the Pixabay Content License (free to use, no credit required, but not to be sold or shared on its own). The credit is on the page |
 
 ## Decisions and risks
 
