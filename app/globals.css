@@ -81,3 +81,41 @@
       sans-serif;
   }
 }
+
+/*
+ * Emoji reactions (components/emoji-reactions.tsx): an emoji floats up from
+ * the bottom of its lane and fades out. People who prefer less motion get a
+ * quiet fade in place instead.
+ */
+@keyframes emoji-float {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-96px) scale(1);
+  }
+}
+
+@keyframes emoji-fade {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-emoji] {
+    animation-name: emoji-fade !important;
+  }
+}

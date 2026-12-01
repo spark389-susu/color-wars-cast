@@ -78,6 +78,10 @@ flowchart LR
 | Watch | Browser | `components/watch.tsx` | Joins the player and the live commentator. Gives the player its slow-down moments. Starts the board when the intro is said |
 | Live commentator | Browser | `components/live-commentator.tsx` | The update loop: the pre-game first, then one update each time a line is done, never interrupts. Stops on pause, jump and Mute. Calls the final and the wrap-up, then signs off. Matches each usage to its line and calls `recordUsage()` |
 | Captions | Browser | `components/captions.tsx` | The latest line and a transcript, from what the commentator says |
+| Emoji rules | Both | `lib/cast/emoji.ts` | The four emojis (fire, clap, scream, laugh), the per-second cap for one viewer (`allowSend()`), "near the end" (the last 10% of the viewer's own playback) and which game ids are allowed. Plain code, no network |
+| Emoji relay | Server | `lib/cast/emoji-relay.ts` | Who is watching which game, kept in the server's memory. `sendEmoji()` checks the emoji and the caps, then passes it to everyone watching the same game. No database, no history, no names |
+| Emoji doors | Server | `app/api/emoji/[id]/route.ts` | `GET` opens a live stream (Server-Sent Events) for one game. `POST` sends one emoji into it. The stream closes after 270 seconds and the browser reconnects by itself |
+| Emoji reactions | Browser | `components/emoji-reactions.tsx` | Four buttons under the player, and a lane above them where emojis float up and fade out. Your own shows at once; others arrive over the stream. Near the end of your own playback, a burst comes out on its own (only on your screen). The lane takes no clicks and never covers the board. Not related to the AI: it costs nothing |
 
 ## Decisions and risks
 
@@ -101,6 +105,7 @@ flowchart LR
 | Cost | Each line's usage is logged with its cost (`[ai_calls]`, feature `live`), and traced in Langfuse. Not shown on the page | Free on a free key. Each viewer has their own session, so cost grows with viewers. Input audio grows during a session, because the model hears its own past answers again. A projection from 2 minutes can be too low for an hour |
 | Tracing | Langfuse only, as in Module 5. One trace per broadcast (its id is also the session id), one `commentary-line` generation per line, with our own cost | Langfuse does not know this model's price, so we send `costDetails`. Without keys nothing is sent. A send that fails only prints `[langfuse]` |
 | Line matching | Usage comes with "turn complete", after the next update may have gone. A queue gives each usage to the oldest line on air | If Google skips a usage, later lines shift by one. The total cost stays right |
+| Emoji relay | Viewers of one game share a live stream kept in the server's memory. No database, no login, no history. Four fixed emojis. Each viewer is capped at 3 a second, a whole game at 40 a second, a game at 200 viewers, and 40 emojis float on one screen | On a host that runs several server copies, viewers on different copies do not see each other's emojis. A server restart drops the stream and the browser reconnects, so emojis sent in between are lost. This is fine for a class demo. For a crowd, the relay would need a shared store (for example Redis) |
 
 ## Game data
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
+import { EmojiReactions } from "@/components/emoji-reactions";
 import { LiveCommentator } from "@/components/live-commentator";
 import { Player, type PlayerState } from "@/components/player";
 import { SetupRequired } from "@/components/setup-required";
@@ -31,13 +32,21 @@ export function Watch({ game, aiConfigured }: Props) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-      <Player
-        game={game}
-        onChange={setState}
-        onSeek={onSeek}
-        moments={moments}
-        ready={ready}
-      />
+      <div className="flex flex-col gap-3">
+        <Player
+          game={game}
+          onChange={setState}
+          onSeek={onSeek}
+          moments={moments}
+          ready={ready}
+        />
+        <EmojiReactions
+          gameId={game.id}
+          turn={state.turn}
+          lastTurn={game.turns.length - 1}
+          playing={state.playing}
+        />
+      </div>
       <div className="flex flex-col gap-3">
         {aiConfigured ? (
           <LiveCommentator
