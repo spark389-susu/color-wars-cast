@@ -11,7 +11,7 @@ export const MUSIC_CREDIT_URL =
  * Quiet on purpose: the commentator must stay easy to hear. 0 is silent and
  * 1 is full volume.
  */
-export const MUSIC_VOLUME = 0.15;
+export const MUSIC_VOLUME = 0.3;
 
 type Props = {
   /** True while the game is playing (not paused, not over). */
