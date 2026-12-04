@@ -52,14 +52,20 @@ I chose a subscription because a viewer who pays per game thinks hard before eac
 How I worked out the cost of one unit:
 I assume a subscriber watches 25 games a month (we run about 50 games a month). A game with ads and a wrap-up is about 5 minutes, so that is about 2.1 hours. The AI commentator only speaks during the game, not during ads or the wrap-up, so those minutes cost nothing. The commentary for one game cost $0.0776 (measured in Langfuse), so 25 x $0.0776 = $1.94.
 If I had counted all 5 minutes of every game as commentary at $2.80 per viewer-hour, the cost would be 2.08 hours x $2.80 = $5.83 and I would lose money (margin about -46%). I think that overstates it, because the ads have no AI cost.
-A subscriber who watches all 50 games costs 50 x $0.0776 = $3.88, and the margin falls to about 3%.
+Without a limit, a subscriber who watches all 50 games costs 50 x $0.0776 = $3.88, and the margin falls to about 3%. So the plan is capped at 30 games a month: the worst case is 30 x $0.0776 = $2.33, a margin of about 42%.
 This counts only the AI commentator, not hosting (Vercel) or Langfuse.
 
 Why a customer would pay this price:
 For 25 games it is about $0.16 a game, or about $1.90 an hour, for live commentary with emoji reactions and music on every game. That is a small price for the fun.
 
+What the viewer sees on the pricing page:
+
+> Feel every bomb. For $3.99 a month, a live AI commentator calls every game out loud, so your eyes stay on the board. Watch up to 30 games a month, with emoji reactions and music.
+
 ## 4. One residual risk
 
-A subscriber who watches a lot of games. At $3.99 a month, a subscriber who watches all 50 games costs about $3.88 (50 x $0.0776), so the margin falls from 51% to about 3%. A few heavy viewers could eat the profit from the typical ones.
+A subscriber who watches a lot of games. At $3.99 a month, a subscriber who watches all 50 games would cost about $3.88 (50 x $0.0776), so the margin would fall from 51% to about 3%. A few heavy viewers could eat the profit from the typical ones.
 
-What I would do: cap the plan at about 30 games a month (30 x $0.0776 = $2.33, margin about 42%) and sell a higher-priced plan to heavy viewers. I would also count how many games each subscriber really watches, and change the cap if my guess of 25 games is wrong.
+What I do about it: the plan is capped at 30 games a month, and the pricing page says so. The worst case is 30 x $0.0776 = $2.33, a margin of about 42%. I would also sell a higher-priced plan to heavy viewers, and count how many games each subscriber really watches, and change the cap if my guess of 25 games is wrong.
+
+A cap on games does not cap how long a game is. A longer game costs more than the $0.0776 I measured: one 2 minute 31 second broadcast cost about $0.157 in Langfuse. If most games are that long, the cost for 30 games would be higher than $2.33.
